@@ -3,7 +3,7 @@ Delay line-based effects, such as reverbs and echoes, provide several of useful 
 
 ## A Simple Complex Example
 
-In the early 1960s, Manfred Schroeder developed a series of simple reverb topologies that are based on feedback and feedforward delay lines. The most interesting of these topologies, which ended up [influencing more sophisticated commercial reverb designs from the 70s to today](https://valhalladsp.com/2009/05/30/schroeder-reverbs-the-forgotten-algorithm/), is Schroeder's second topology described in his 1962 paper, "[Natural-Sounding Reverberation](https://hajim.rochester.edu/ece/sites/zduan/teaching/ece472/reading/Schroeder_1962.pdf)". This reverb consists of a chain of five allpass filters nested within a delay line that also has allpass characteristics:
+In the early 1960s, Manfred Schroeder developed a series of simple reverb topologies that are based on feedback and feedforward delay lines. The most interesting of these topologies, which ended up [influencing the classic commercial reverbs of the 1970 and 80s](https://valhalladsp.com/2009/05/30/schroeder-reverbs-the-forgotten-algorithm/), is Schroeder's second topology described in his 1962 paper, "[Natural-Sounding Reverberation](https://hajim.rochester.edu/ece/sites/zduan/teaching/ece472/reading/Schroeder_1962.pdf)". This reverb consists of a chain of five allpass filters nested within a delay line that also has allpass characteristics:
 
 ![image](https://github.com/lichen-community-systems/signaletic/assets/558076/9d0259e2-33bc-4601-974f-54a0a6883e43)
 
