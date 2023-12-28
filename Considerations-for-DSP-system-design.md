@@ -4,4 +4,4 @@ Over the years, I've recognized several capabilities that strongly influence a D
 * Mixed sample rates, so that some sections can be oversampled to reduce aliasing yet still be connected to those running at slower rates
 * Live changes to an signal graph, supporting a) the prototyping process of quick evaluation and refinement; b) the use of signals for macro-scale controls; and c) algorithmic evolution of an instrument
 * First-class composition of signals, where end-users of the system have the ability to--within the system's primary representation--compose new signals using the building blocks provided by the system, and where those composed signals can be used equally to and interchangeably with 
-those provided by the system. See [A class analysis of DSP architecture](A-class-analysis-of-DSP-architecture).
+those provided by the system. See [A class analysis of DSP system design](A-class-analysis-of-DSP-system-design).
