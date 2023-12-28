@@ -6,3 +6,25 @@ Delay line-based effects, such as reverbs and echoes, provide several of useful 
 In the early 1960s, Manfred Schroeder developed a series of simple reverb topologies that are based on feedback and feedforward delay lines. The most interesting of these topologies, which ended up [influencing more sophisticated commercial reverb designs from the 70s to today](https://valhalladsp.com/2009/05/30/schroeder-reverbs-the-forgotten-algorithm/), is Schroeder's second topology described in his 1962 paper, [Natural-Sounding Reverberation](https://hajim.rochester.edu/ece/sites/zduan/teaching/ece472/reading/Schroeder_1962.pdf). This reverb consists of a chain of five allpass filters nested within a delay line that also has allpass characteristics:
 
 ![image](https://github.com/lichen-community-systems/signaletic/assets/558076/9d0259e2-33bc-4601-974f-54a0a6883e43)
+
+In a DSP system, an all pass filter can be considered to be a fundamental component (i.e. a unit generator, or referred here to as a "signal") or encapsulated building block of signal processing. Such a signal would have three inputs:
+1. the source signal
+2. the delay time
+3. the feedback gain coefficient
+
+The signal would then be responsible for encapsulating the basic delay line and filtering operations, including:
+1. reading from the delay line
+2. mixing the input with the scaled value read from the delay line, and writing it to the delay line
+3. mixing the value read from the delay line with the scaled input value, and outputting it
+
+```
+float allpass(struct DelayLine* delayLine, float delayTime, float feedbackGain) {
+    float read = read(delayLine, delayTime);
+    float toWrite = input + read * feedbackGain;
+    write(delayLine, toWrite);
+    return read + toWrite * -feedbackGain;
+}
+```
+
+This works fine until a user wants to augment the behaviour of the all pass, for example to insert a series of other allpass filters into the feedback loop. 
+
