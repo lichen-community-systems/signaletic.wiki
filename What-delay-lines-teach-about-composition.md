@@ -48,4 +48,3 @@ output wetDryMix(input readFromDelayLine, input writtenToDelayLine, input feedba
 ```
 
 With these more decomposed units in place, we can now compose them into a nested all pass reverb like the one suggested by Schroeder:
-
