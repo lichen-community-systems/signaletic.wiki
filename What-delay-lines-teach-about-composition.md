@@ -18,13 +18,34 @@ The signal would then be responsible for encapsulating the basic delay line and 
 3. mixing the value read from the delay line with the scaled input value, and outputting it
 
 ```
-float allpass(struct DelayLine* delayLine, float delayTime, float feedbackGain) {
-    float read = read(delayLine, delayTime);
-    float toWrite = input + read * feedbackGain;
-    write(delayLine, toWrite);
+output allpass(struct DelayLine* delayLine, input source, input delayTime, input feedbackGain) {
+    float read = readFromDelayLine(delayLine, delayTime);
+    float toWrite = source + read * feedbackGain;
+    writeToDelayLine(delayLine, toWrite);
     return read + toWrite * -feedbackGain;
 }
 ```
 
-This works fine until a user wants to augment the behaviour of the all pass, for example to insert a series of other allpass filters into the feedback loop. 
+This works fine until a user wants to augment the behaviour of this all pass, for example to insert a series of other allpass filters inside the feedback loop. In this case, the inside of all pass "unit" has to be decomposed into a set of units that can be composed by a user:
+
+```
+output delayReader(struct DelayLine* delayLine, input delayTime) {
+    return read(delayLine, delayTime);
+}
+
+output feedback(input source, input readFromDelayLine, input feedbackGain) {
+    return source + readFromDelayLine * feedbackGain;
+}
+
+void delayWriter(struct DelayLine* delayLine, input feedback) {
+    writeToDelayLine(delayLine, feedback);
+}
+
+output feedforward(input readFromDelayLine, input writtenToDelayLine, input feedbackGain) {
+    return readFromDelayLine + writtenToDelayLine * -feedbackGain;
+}
+
+```
+
+With these more decomposed units in place, we can now compose them into a nested all pass reverb like the one suggested by Schroeder:
 
