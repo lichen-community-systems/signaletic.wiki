@@ -41,7 +41,7 @@ void delayWriter(struct DelayLine* delayLine, input feedback) {
     writeToDelayLine(delayLine, feedback);
 }
 
-output feedforward(input readFromDelayLine, input writtenToDelayLine, input feedbackGain) {
+output wetDryMix(input readFromDelayLine, input writtenToDelayLine, input feedbackGain) {
     return readFromDelayLine + writtenToDelayLine * -feedbackGain;
 }
 
