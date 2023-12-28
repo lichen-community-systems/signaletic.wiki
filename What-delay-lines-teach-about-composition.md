@@ -9,7 +9,7 @@ Block-based evaluation, without the ability to evaluate sections of a graph on a
 
 In the early 1960s, Manfred Schroeder developed a series of simple reverb topologies that are based on feedback and feedforward delay lines. The most interesting of these topologies, which ended up [influencing the classic commercial reverbs of the 1970 and 80s](https://valhalladsp.com/2009/05/30/schroeder-reverbs-the-forgotten-algorithm/), is Schroeder's second topology described in his 1962 paper, "[Natural-Sounding Reverberation](https://hajim.rochester.edu/ece/sites/zduan/teaching/ece472/reading/Schroeder_1962.pdf)". This reverb consists of a chain of five allpass filters nested within a delay line that also has allpass characteristics:
 
-![image](https://github.com/lichen-community-systems/signaletic/assets/558076/9d0259e2-33bc-4601-974f-54a0a6883e43)
+![Schroeder nested all pass reverb topology](https://valhalladsp.com/wp-content/uploads/2010/05/picture-102.png)
 
 In a DSP system, an all pass filter can be considered to be a fundamental component (i.e. a unit generator, or referred here to as a "signal") or encapsulated building block of signal processing. Such a signal would have three inputs:
 1. the source signal
