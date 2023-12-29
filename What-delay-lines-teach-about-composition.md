@@ -22,33 +22,68 @@ The signal would then be responsible for encapsulating the basic delay line and 
 3. mixing the value read from the delay line with the scaled input value, and outputting it
 
 ```
-output allpass(struct DelayLine* delayLine, input source, input delayTime, input feedbackGain) {
-    float read = readFromDelayLine(delayLine, delayTime);
-    float toWrite = source + read * feedbackGain;
-    writeToDelayLine(delayLine, toWrite);
-    return read + toWrite * -feedbackGain;
-}
-```
+Signal Allpass {
+    input source;
+    input delayTime;
+    input feedbackGain;
+    output main;
+    property DelayLine delay;
 
-This works fine until a user wants to augment the behaviour of this all pass, for example to insert a series of other allpass filters inside the feedback loop. In this case, the inside of all pass "unit" has to be decomposed into a set of units that can be composed by a user:
-
-```
-output delayReader(struct DelayLine* delayLine, input delayTime) {
-    return read(delayLine, delayTime);
-}
-
-output feedback(input source, input readFromDelayLine, input feedbackGain) {
-    return source + readFromDelayLine * feedbackGain;
-}
-
-void delayWriter(struct DelayLine* delayLine, input feedback) {
-    writeToDelayLine(delayLine, feedback);
-}
-
-output wetDryMix(input readFromDelayLine, input writtenToDelayLine, input feedbackGain) {
-    return readFromDelayLine + writtenToDelayLine * -feedbackGain;
+    generate() {
+        float read = delay.read(delayTime);
+        float toWrite = source + read * feedbackGain;
+        delay.write(toWrite);
+        main = read + toWrite * -feedbackGain;
+    }
 }
 
 ```
 
-With these more decomposed units in place, we can now compose them into a nested all pass reverb like the one suggested by Schroeder:
+This works fine until a user wants to augment the behaviour of this all pass, for example to insert a series of other all pass filters inside the feedback loop. In this case, the inside of all pass "unit" has to be decomposed into a set of units that can be composed by a user:
+
+```
+Signal DelayReader {
+    input delayTime;
+    output main;
+    property DelayLine delay;
+
+    generate() {
+        main = delay.read(delayTime);
+    }
+}
+
+Signal DelayWriter {
+    input source;
+    property DelayLine delay;
+
+    generate() {
+        delay.write(source);
+    }
+}
+```
+
+With these discrete units in place, we can now compose them into a nested all pass reverb like the one suggested by Schroeder:
+
+```
+AudioIn input;
+DelayReader reader;
+Allpass ap1;
+Allpass ap2;
+Allpass ap3;
+Allpass ap4;
+Allpass ap5;
+DelayWriter writer;
+
+connect input to reader->source;
+connect 0.03f to reader->delayTime;
+connect reader to ap1->source;
+connect ap1 to ap2->source;
+connect ap2 to ap3->source;
+connect ap3 to ap4->source;
+connect ap4 to ap5->source;
+connect ap5
+toWrite = input + reader * 0.839f;
+connect toWrite to writer->source;
+
+return reader + toWrite * -feedbackGain;
+```
